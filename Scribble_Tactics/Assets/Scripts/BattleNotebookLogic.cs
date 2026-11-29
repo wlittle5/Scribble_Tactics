@@ -38,11 +38,12 @@ public class BattleNotebookLogic : MonoBehaviour
     {
         transform.position += (targetBookPosition - transform.position) * slideSpeed * Time.deltaTime;
 
-        float reachedDistance = 1f;
+        float reachedDistance = 0.1f;
         if (Vector3.Distance(transform.position, targetBookPosition) < reachedDistance)
         {
             transform.position = targetBookPosition;
             EventManager.Instance.BattleNotebookInPosition();
+            SpawnCombatants();
             isBattleInitiated = false;
         }
 
@@ -50,7 +51,7 @@ public class BattleNotebookLogic : MonoBehaviour
   
     private void SpawnCombatants()
     {
-        Instantiate(playerCharacter, playerCharacterSpawnPoint);
-        Instantiate(enemyCharacter, enemyCharacterSpawnPoint);
+        GameObject.Instantiate(playerCharacter, playerCharacterSpawnPoint);
+        GameObject.Instantiate(enemyCharacter, enemyCharacterSpawnPoint);
     }
 }

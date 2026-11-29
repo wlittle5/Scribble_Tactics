@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 2901787523510560770}
   - component: {fileID: 1565791437759745329}
   - component: {fileID: 5261113012849547955}
-  - component: {fileID: 6707043584062080780}
   m_Layer: 0
   m_Name: BattleKnight_Visual
   m_TagString: Untagged
@@ -98,7 +97,7 @@ Animator:
   m_GameObject: {fileID: 5521460269831334689}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 77ef33b59829eda4cb8d7f412977b40f, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1877efa86e1d1474abda3cc90f68c91b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -110,19 +109,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &6707043584062080780
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5521460269831334689}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 777fc18ebb1d8c043a9d3b7de2e61651, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 5666360576065650351}
 --- !u!1 &5800726870468427200
 GameObject:
   m_ObjectHideFlags: 0
@@ -133,7 +119,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7214755297707052426}
   - component: {fileID: 1725659260425798071}
-  - component: {fileID: 5666360576065650351}
   - component: {fileID: 1798912123476945179}
   m_Layer: 6
   m_Name: BattleKnight
@@ -179,20 +164,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3, y: 0.75, z: 0.20000003}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5666360576065650351
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5800726870468427200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 85b3eb4a400ff8140b006ac7bd652adb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  range: {fileID: 0}
-  moveSpeed: 1
 --- !u!82 &1798912123476945179
 AudioSource:
   m_ObjectHideFlags: 0
