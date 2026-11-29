@@ -3,9 +3,13 @@ using System.Collections.Generic;
 using UnityEditorInternal;
 using UnityEngine;
 
-public class BattleNotebookAnimator : MonoBehaviour
+public class BattleNotebookLogic : MonoBehaviour
 {
     [SerializeField] float slideSpeed = 1f;
+    [SerializeField] GameObject playerCharacter;
+    [SerializeField] GameObject enemyCharacter;
+    [SerializeField] Transform playerCharacterSpawnPoint;
+    [SerializeField] Transform enemyCharacterSpawnPoint;   
 
     private bool isBattleInitiated;
     Vector3 targetBookPosition;
@@ -38,9 +42,15 @@ public class BattleNotebookAnimator : MonoBehaviour
         if (Vector3.Distance(transform.position, targetBookPosition) < reachedDistance)
         {
             transform.position = targetBookPosition;
+            EventManager.Instance.BattleNotebookInPosition();
             isBattleInitiated = false;
         }
 
     }
   
+    private void SpawnCombatants()
+    {
+        Instantiate(playerCharacter, playerCharacterSpawnPoint);
+        Instantiate(enemyCharacter, enemyCharacterSpawnPoint);
+    }
 }

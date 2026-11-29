@@ -45,6 +45,10 @@ public class EventManager : MonoBehaviour
         public bool isSelected;
     }
 
+    //------ Battle Notebook Events ------
+    public event EventHandler<EventArgs> OnBattleNotebookInPosition;
+   
+
     //------ Functions for other scripts to cause events ------
     public void InitiateBattle(OnBattleInitiateArgs args)
     {
@@ -64,5 +68,10 @@ public class EventManager : MonoBehaviour
     public void MouseClicked(OnMouseClickedEventArgs args)
     {
         OnMouseClicked?.Invoke(this, args);
+    }
+
+    public void BattleNotebookInPosition()
+    {
+        OnBattleNotebookInPosition?.Invoke(this, EventArgs.Empty);
     }
 }
