@@ -2289,19 +2289,19 @@ PrefabInstance:
     - target: {fileID: 5775123089763535331, guid: cfa90df06554294468ebd5736a6d96ba,
         type: 3}
       propertyPath: slideSpeed
-      value: 10
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5775123089763535331, guid: cfa90df06554294468ebd5736a6d96ba,
         type: 3}
       propertyPath: enemyCharacter
       value: 
-      objectReference: {fileID: 3148002621937806570, guid: 3665afcf1882df349adc5fabfb0f1749,
+      objectReference: {fileID: 9140949998271931879, guid: 3665afcf1882df349adc5fabfb0f1749,
         type: 3}
     - target: {fileID: 5775123089763535331, guid: cfa90df06554294468ebd5736a6d96ba,
         type: 3}
       propertyPath: playerCharacter
       value: 
-      objectReference: {fileID: 5800726870468427200, guid: 257f3dc4012c2b64ba7e728612ca2db5,
+      objectReference: {fileID: 7214755297707052426, guid: 257f3dc4012c2b64ba7e728612ca2db5,
         type: 3}
     - target: {fileID: 5775123089763535331, guid: cfa90df06554294468ebd5736a6d96ba,
         type: 3}

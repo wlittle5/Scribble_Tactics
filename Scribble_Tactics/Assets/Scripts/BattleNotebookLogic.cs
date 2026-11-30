@@ -6,8 +6,8 @@ using UnityEngine;
 public class BattleNotebookLogic : MonoBehaviour
 {
     [SerializeField] float slideSpeed = 1f;
-    [SerializeField] GameObject playerCharacter;
-    [SerializeField] GameObject enemyCharacter;
+    [SerializeField] Transform playerCharacter;
+    [SerializeField] Transform enemyCharacter;
     [SerializeField] Transform playerCharacterSpawnPoint;
     [SerializeField] Transform enemyCharacterSpawnPoint;   
 
@@ -51,7 +51,10 @@ public class BattleNotebookLogic : MonoBehaviour
   
     private void SpawnCombatants()
     {
-        GameObject.Instantiate(playerCharacter, playerCharacterSpawnPoint);
-        GameObject.Instantiate(enemyCharacter, enemyCharacterSpawnPoint);
+        Transform player = Instantiate(playerCharacter, playerCharacterSpawnPoint);
+        Transform enemy = Instantiate(enemyCharacter, enemyCharacterSpawnPoint);
+
+        player.localPosition = Vector3.zero;
+        enemy.localPosition = Vector3.zero;
     }
 }
