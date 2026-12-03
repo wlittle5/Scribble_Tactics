@@ -41,8 +41,14 @@ public class EventManager : MonoBehaviour
     public event EventHandler<OnEnemySelectArgs> OnEnemySelect;
     public class OnEnemySelectArgs : EventArgs
     {
-        public EnemyLogic enemy;
+        public Enemy enemy;
         public bool isSelected;
+    }
+
+    public event EventHandler<OnEnemyAttackedArgs> OnEnemyAttacked;
+    public class OnEnemyAttackedArgs : EventArgs
+    {
+        public Enemy enemy;
     }
 
     //------ Battle Notebook Events ------
@@ -68,6 +74,11 @@ public class EventManager : MonoBehaviour
         OnEnemySelect?.Invoke(this, args);
     }
 
+    public void EnemyAttacked(OnEnemyAttackedArgs args)
+    {
+        OnEnemyAttacked?.Invoke(this, args);
+    }
+
     public void MouseClicked(OnMouseClickedEventArgs args)
     {
         OnMouseClicked?.Invoke(this, args);
@@ -87,4 +98,6 @@ public class EventManager : MonoBehaviour
     {
         OnBattleNotebookBackHome?.Invoke(this, EventArgs.Empty);
     }
+
+
 }

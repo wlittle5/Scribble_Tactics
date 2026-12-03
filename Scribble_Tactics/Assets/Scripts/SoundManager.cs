@@ -23,7 +23,7 @@ public class SoundManager: MonoBehaviour
 
     private void EventManager_OnEnemySelect(object sender, EventManager.OnEnemySelectArgs e)
     {
-        EnemyLogic enemy = e.enemy;
+        Enemy enemy = e.enemy;
         
         if (e.isSelected)
             PlaySound(audioClipRefsSO.selectedPlayer, enemy.transform.position);

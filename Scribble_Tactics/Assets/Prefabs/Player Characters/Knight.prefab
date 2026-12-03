@@ -138,7 +138,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
+  m_LocalScale: {x: 5, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1433740760271197238}
@@ -304,6 +304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   range: {fileID: 2468336525477322790}
   moveSpeed: 1
+  playerSO: {fileID: 11400000, guid: e473091cac31af74387dfb5f7f5fd826, type: 2}
 --- !u!82 &2093190005291914998
 AudioSource:
   m_ObjectHideFlags: 0
