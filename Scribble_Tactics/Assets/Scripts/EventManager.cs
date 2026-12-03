@@ -47,7 +47,10 @@ public class EventManager : MonoBehaviour
 
     //------ Battle Notebook Events ------
     public event EventHandler<EventArgs> OnBattleNotebookInPosition;
-   
+
+    public event EventHandler<EventArgs> OnBattleFinish;
+
+    public event EventHandler<EventArgs> OnBattleNotebookBackHome;
 
     //------ Functions for other scripts to cause events ------
     public void InitiateBattle(OnBattleInitiateArgs args)
@@ -73,5 +76,15 @@ public class EventManager : MonoBehaviour
     public void BattleNotebookInPosition()
     {
         OnBattleNotebookInPosition?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void BattleFinish()
+    {
+        OnBattleFinish?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void BattleNotebookBackHome()
+    {
+        OnBattleNotebookBackHome?.Invoke(this, EventArgs.Empty);
     }
 }

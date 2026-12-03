@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditorInternal;
@@ -6,6 +7,9 @@ using UnityEngine;
 public class BattleNotebookLogic : MonoBehaviour
 {
     [SerializeField] float slideSpeed = 1f;
+    [SerializeField] float rotationSpeed = 1f;
+    [SerializeField] Transform battleNotebookAnchor;
+    [SerializeField] Transform notebookVisual;
     [SerializeField] Transform playerCharacter;
     [SerializeField] Transform enemyCharacter;
     [SerializeField] Transform playerCharacterSpawnPoint;
@@ -17,6 +21,7 @@ public class BattleNotebookLogic : MonoBehaviour
     void Start()
     {
         EventManager.Instance.OnBattleInitiate += EventManager_OnBattleInitiate;
+        EventManager.Instance.OnBattleFinish += EventManager_OnBattleFinish;
     }
 
     void Update()
@@ -34,16 +39,33 @@ public class BattleNotebookLogic : MonoBehaviour
         isBattleInitiated = true;
     }
 
+    private void EventManager_OnBattleFinish(object sender, EventArgs e)
+    {
+        while (transform.position != battleNotebookAnchor.position) 
+        {
+            transform.position += (targetBookPosition - transform.position) * slideSpeed * Time.deltaTime;
+        }
+
+      /*  float reachedDistance = 1f;
+        if (Vector3.Distance(transform.position, battleNotebookAnchor.position) < reachedDistance)
+        {
+            transform.position = battleNotebookAnchor.position;
+            EventManager.Instance.BattleNotebookBackHome();
+        }
+      */
+    }
+
     private void MoveBookIntoPosition()
     {
         transform.position += (targetBookPosition - transform.position) * slideSpeed * Time.deltaTime;
-
-        float reachedDistance = 0.1f;
+        notebookVisual.rotation = Quaternion.Euler(0, -180, 0);
+        
+        float reachedDistance = 1f;
         if (Vector3.Distance(transform.position, targetBookPosition) < reachedDistance)
         {
             transform.position = targetBookPosition;
-            EventManager.Instance.BattleNotebookInPosition();
             SpawnCombatants();
+            EventManager.Instance.BattleNotebookInPosition();
             isBattleInitiated = false;
         }
 

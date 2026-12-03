@@ -74,7 +74,7 @@ GameObject:
   - component: {fileID: 3456318203966352875}
   - component: {fileID: 6790457012141421487}
   m_Layer: 0
-  m_Name: BookBasicOpenWritingTemplate
+  m_Name: BattleNotebook_Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
