@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class BattlePlayerAnimator : MonoBehaviour
 {
-    [SerializeField] float delayAttackBySeconds = 1;
+    [SerializeField] float delayAttackBySeconds = 1f;
 
     private Animator animator;
 

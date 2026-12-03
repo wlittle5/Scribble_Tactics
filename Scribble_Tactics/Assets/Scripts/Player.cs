@@ -13,23 +13,31 @@ public class Player : MonoBehaviour
     
     [SerializeField] GameObject range;
     [SerializeField] float moveSpeed = 1.0f;
+    
+    public PlayerCharactersSO playerSO;
 
     private bool isSelected = false;
     private bool canMove = false;
     private bool isMoving = false;
 
     private Vector3 mousePos;
-    private RaycastHit targetObject; 
+    private RaycastHit targetObject;
 
     private void Start()
     {
         EventManager.Instance.OnMouseClicked += EventManager_OnMouseClicked;
     }
 
+    private void OnDisable()
+    {
+        EventManager.Instance.OnMouseClicked -= EventManager_OnMouseClicked;
+    }
+
     private void Update()
     {
         if (canMove)
             MoveCharacter(targetObject);
+
     }
 
     private void EventManager_OnMouseClicked(object sender, EventManager.OnMouseClickedEventArgs e)
@@ -38,7 +46,7 @@ public class Player : MonoBehaviour
         {
             canMove = MoveCheck(e.objectClicked, e.isPlayer, e.isWithinRange, e.isWithinBounds, e.isEnemy);
             targetObject = (e.objectClicked);
-        }   
+        }
     }
 
     private bool MoveCheck(RaycastHit objectClicked, bool isPlayer, bool isWithinRange, bool isWithinBoundary, bool isEnemy)
@@ -119,7 +127,7 @@ public class Player : MonoBehaviour
     {
         return isMoving;
     }
-    
+
     private void CanBattle()
     {
         EventManager.Instance.InitiateBattle(new EventManager.OnBattleInitiateArgs { player = this });
