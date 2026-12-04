@@ -6,6 +6,7 @@ using UnityEngine;
 public class BattlePlayerAnimator : MonoBehaviour
 {
     [SerializeField] float delayAttackBySeconds = 1f;
+    [SerializeField] float delayBattleEndBySeconds = 1f;
 
     private Animator animator;
 
@@ -36,10 +37,16 @@ public class BattlePlayerAnimator : MonoBehaviour
         animator.SetBool(IS_ATTACKING, true);
     }
 
-    public void BattleAnimationDone()
+    private void BattleAnimationDone()
     {
         animator.SetBool(IS_ATTACKING, false);
+        Invoke("TriggerBattleFinishEvent", delayBattleEndBySeconds);
+    }
+
+    private void TriggerBattleFinishEvent()
+    {
         EventManager.Instance.BattleFinish();
+
     }
 
 }

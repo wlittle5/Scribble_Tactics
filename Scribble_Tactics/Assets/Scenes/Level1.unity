@@ -1328,6 +1328,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   regularBackgroundMusic: {fileID: 1748081966}
   battleMusic: {fileID: 1748081970}
+  regMusicFadeIn: 1
+  battleMusicFadeIn: 0
+  regMusicFadeOut: 1
+  battleMusicFadeOut: 1.5
 --- !u!82 &1748081970
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1335,15 +1339,15 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1748081965}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 4f6405ba1b569114098cd7d05cfe210b, type: 3}
   m_Resource: {fileID: 8300000, guid: 4f6405ba1b569114098cd7d05cfe210b, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 1
+  m_PlayOnAwake: 0
+  m_Volume: 0
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

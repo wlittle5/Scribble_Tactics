@@ -70,7 +70,7 @@ public class Player : MonoBehaviour
 
         if (isWithinRange && isWithinBoundary && isEnemy && isSelected)
         {
-            distanceReached = 0.3f;
+            distanceReached = 0.8f;
             canBattle = CanBattle();
             return true;
         }
