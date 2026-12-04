@@ -19,6 +19,9 @@ public class Player : MonoBehaviour
     private bool isSelected = false;
     private bool canMove = false;
     private bool isMoving = false;
+    private bool canBattle = false;
+
+    private float distanceReached;
 
     private Vector3 mousePos;
     private RaycastHit targetObject;
@@ -36,7 +39,7 @@ public class Player : MonoBehaviour
     private void Update()
     {
         if (canMove)
-            MoveCharacter(targetObject);
+            MoveCharacter(targetObject, distanceReached);
 
     }
 
@@ -61,12 +64,15 @@ public class Player : MonoBehaviour
 
         if (isWithinRange && isWithinBoundary && isSelected && !isEnemy)
         {
+            distanceReached = 0f;
             return true;
         }
 
         if (isWithinRange && isWithinBoundary && isEnemy && isSelected)
         {
-            CanBattle();
+            distanceReached = 0.3f;
+            canBattle = CanBattle();
+            return true;
         }
 
         if ((!isPlayer || !isWithinRange) & isSelected)
@@ -84,7 +90,7 @@ public class Player : MonoBehaviour
         }
     }
 
-    private void MoveCharacter(RaycastHit objectClicked)
+    private void MoveCharacter(RaycastHit objectClicked, float distanceReached)
     {
         isMoving = true;
         HideRange();
@@ -96,11 +102,20 @@ public class Player : MonoBehaviour
    
         transform.position = Vector3.MoveTowards(transform.position, mousePos, step);
 
-        if (transform.position == mousePos)
+        if ((Vector3.Distance(transform.position, mousePos) <= distanceReached) && !canBattle)
         {
             isSelected = false;
             canMove = false;
             isMoving = false;
+        }
+
+        if ((Vector3.Distance(transform.position, mousePos) <= distanceReached) && canBattle)
+        {
+            isSelected = false;
+            canMove = false;
+            isMoving = false;
+
+            EventManager.Instance.InitiateBattle(new EventManager.OnBattleInitiateArgs { player = this });
         }
     }
 
@@ -128,8 +143,8 @@ public class Player : MonoBehaviour
         return isMoving;
     }
 
-    private void CanBattle()
+    private bool CanBattle()
     {
-        EventManager.Instance.InitiateBattle(new EventManager.OnBattleInitiateArgs { player = this });
+        return true;
     }
 }
