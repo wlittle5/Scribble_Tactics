@@ -58,6 +58,17 @@ public class EventManager : MonoBehaviour
 
     public event EventHandler<EventArgs> OnBattleNotebookBackHome;
 
+    //------ Knight Battle Events ------
+    public event EventHandler<OnKnightAttackArgs> OnKnightAttack_1UnsheatheSword;
+
+    public event EventHandler<OnKnightAttackArgs> OnKnightAttack_1Hit;
+
+    public class OnKnightAttackArgs : EventArgs
+    {
+        public BattlePlayerAnimator player;
+        public float volume;
+    }
+
     //------ Functions for other scripts to cause events ------
     public void InitiateBattle(OnBattleInitiateArgs args)
     {
@@ -99,5 +110,14 @@ public class EventManager : MonoBehaviour
         OnBattleNotebookBackHome?.Invoke(this, EventArgs.Empty);
     }
 
+    public void KnightAttack_1UnsheatheSword(OnKnightAttackArgs args)
+    {
+        OnKnightAttack_1UnsheatheSword?.Invoke(this, args);
+    }
+
+    public void KnightAttack_1Hit(OnKnightAttackArgs args)
+    {
+        OnKnightAttack_1Hit?.Invoke(this, args);
+    }
 
 }

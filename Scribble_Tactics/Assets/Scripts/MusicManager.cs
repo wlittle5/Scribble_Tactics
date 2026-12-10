@@ -27,7 +27,7 @@ public class MusicManager : MonoBehaviour
     {
         battleMusic.Play();
         StartCoroutine(FadeAudio(regularBackgroundMusic, regMusicFadeOut, 0f));
-        StartCoroutine(FadeAudio(battleMusic, battleMusicFadeIn, 1f));
+        StartCoroutine(FadeAudio(battleMusic, battleMusicFadeIn, 0.25f));
     }
 
     private void EventManager_OnBattleFinish(object sender, EventArgs e)

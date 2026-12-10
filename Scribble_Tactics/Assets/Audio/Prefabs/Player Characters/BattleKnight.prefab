@@ -123,6 +123,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   delayAttackBySeconds: 1
+  delayBattleEndBySeconds: 1
+  volume: 100
 --- !u!1 &5800726870468427200
 GameObject:
   m_ObjectHideFlags: 0

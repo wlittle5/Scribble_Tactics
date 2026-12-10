@@ -18,5 +18,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 8554100689e4767468a32aae06ede23d, type: 3}
   - {fileID: 8300000, guid: 21c78df94167e4040825311921e69d8c, type: 3}
   - {fileID: 8300000, guid: 9f022d78b435da6488eeef9c28c86db0, type: 3}
-  knightBattleInitiate: {fileID: 8300000, guid: 657db74eed19f404d8657a34412e0576,
-    type: 3}
+  knightAttack_1Unsheathe:
+  - {fileID: 8300000, guid: 657db74eed19f404d8657a34412e0576, type: 3}
+  - {fileID: 8300000, guid: 84e9134ec1811af4c925e5b8961e59e7, type: 3}
+  - {fileID: 8300000, guid: 2094590e7bda96c408c8bc08cc2df49b, type: 3}
+  knightAttack_1Hit:
+  - {fileID: 8300000, guid: 405aa300a5f1dba498aa2588f6899dfb, type: 3}
+  - {fileID: 8300000, guid: b568a86f847b386428b1e6df64867564, type: 3}
+  - {fileID: 8300000, guid: d4957bb24f60bf949b6f396ef4d285f5, type: 3}
+  - {fileID: 8300000, guid: e3904729e6dec8c429504fcd3db81206, type: 3}

@@ -7,6 +7,7 @@ public class BattlePlayerAnimator : MonoBehaviour
 {
     [SerializeField] float delayAttackBySeconds = 1f;
     [SerializeField] float delayBattleEndBySeconds = 1f;
+    [SerializeField] float volume = 1f;
 
     private Animator animator;
 
@@ -35,6 +36,24 @@ public class BattlePlayerAnimator : MonoBehaviour
     private void StartAttackAnimation()
     {
         animator.SetBool(IS_ATTACKING, true);
+    }
+
+    private void SwordDrawn()
+    {
+        EventManager.Instance.KnightAttack_1UnsheatheSword(new EventManager.OnKnightAttackArgs
+        {
+            player = this,
+            volume = volume
+        });
+    }
+
+    private void Attack_1Hit()
+    {
+        EventManager.Instance.KnightAttack_1Hit(new EventManager.OnKnightAttackArgs
+        {
+            player = this,
+            volume = volume
+        });
     }
 
     private void BattleAnimationDone()
