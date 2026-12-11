@@ -73,12 +73,12 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 2007846063
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b,
     type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.15566039, g: 1, b: 0.8711576, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -183,8 +183,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 297595379
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: -1803550812, guid: f8925ea16a2bb834c963ca2db8fa001d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -304,6 +304,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   range: {fileID: 2468336525477322790}
   moveSpeed: 1
+  delayBattleStartSeconds: 1
   playerSO: {fileID: 11400000, guid: e473091cac31af74387dfb5f7f5fd826, type: 2}
 --- !u!82 &2093190005291914998
 AudioSource:

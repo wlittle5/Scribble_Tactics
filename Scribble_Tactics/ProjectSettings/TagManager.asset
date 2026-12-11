@@ -41,3 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Range
+    uniqueID: 2007846063
+    locked: 0
+  - name: Characters
+    uniqueID: 297595379
+    locked: 0
