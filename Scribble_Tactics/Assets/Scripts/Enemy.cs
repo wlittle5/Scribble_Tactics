@@ -32,7 +32,7 @@ public class Enemy : MonoBehaviour
 
     private void EventManager_OnMouseClicked(object sender, EventManager.OnMouseClickedEventArgs e)
     {
-        if (e.isEnemy == true && e.objectClicked.collider.gameObject == this.gameObject && !isSelected && !isPlayerSelected || (isPlayerSelected && !e.isWithinRange))
+        if (e.isEnemy == true && e.objectClicked.collider.gameObject == this.gameObject && !isSelected && (!isPlayerSelected || (isPlayerSelected && !e.isWithinRange)))
         {
             ShowRange();
         }
@@ -47,10 +47,6 @@ public class Enemy : MonoBehaviour
             HideRange();
         }
 
-        else
-        {
-
-        }
     }
 
     private void EventManager_OnPlayerSelect(object sender, EventManager.OnPlayerSelectArgs e)

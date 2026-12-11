@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     
     [SerializeField] GameObject range;
     [SerializeField] float moveSpeed = 1.0f;
+    [SerializeField] float delayBattleStartSeconds= 1.0f;
     
     public PlayerCharactersSO playerSO;
 
@@ -71,7 +72,7 @@ public class Player : MonoBehaviour
         if (isWithinRange && isWithinBoundary && isEnemy && isSelected)
         {
             distanceReached = 0.8f;
-            canBattle = CanBattle();
+            canBattle = true;
             return true;
         }
 
@@ -114,8 +115,9 @@ public class Player : MonoBehaviour
             isSelected = false;
             canMove = false;
             isMoving = false;
+            canBattle = false;
 
-            EventManager.Instance.InitiateBattle(new EventManager.OnBattleInitiateArgs { player = this });
+            Invoke("StartBattle", delayBattleStartSeconds);
         }
     }
 
@@ -143,8 +145,8 @@ public class Player : MonoBehaviour
         return isMoving;
     }
 
-    private bool CanBattle()
+    private void StartBattle()
     {
-        return true;
+        EventManager.Instance.InitiateBattle(new EventManager.OnBattleInitiateArgs { player = this });
     }
 }

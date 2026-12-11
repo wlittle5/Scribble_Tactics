@@ -14,6 +14,9 @@ public class MusicManager : MonoBehaviour
 
     [SerializeField] float regMusicFadeOut = 1f;
     [SerializeField] float battleMusicFadeOut = 1f;
+
+    [SerializeField] float battleMusicVolume = 1f;
+    [SerializeField] float regMusicVolume = 1f;
     
 
     void Start()
@@ -27,13 +30,13 @@ public class MusicManager : MonoBehaviour
     {
         battleMusic.Play();
         StartCoroutine(FadeAudio(regularBackgroundMusic, regMusicFadeOut, 0f));
-        StartCoroutine(FadeAudio(battleMusic, battleMusicFadeIn, 0.25f));
+        StartCoroutine(FadeAudio(battleMusic, battleMusicFadeIn, battleMusicVolume));
     }
 
     private void EventManager_OnBattleFinish(object sender, EventArgs e)
     {
         StartCoroutine(FadeAudio(battleMusic, battleMusicFadeOut, 0f));
-        StartCoroutine(FadeAudio(regularBackgroundMusic, regMusicFadeIn, 0.12f));
+        StartCoroutine(FadeAudio(regularBackgroundMusic, regMusicFadeIn, regMusicVolume));
     }
 
     private IEnumerator FadeAudio(AudioSource audioSource, float fadeDuration, float targetVolume)

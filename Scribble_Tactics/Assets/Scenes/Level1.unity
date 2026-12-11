@@ -249,8 +249,8 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 990.099
+  MaxDistance: 1000
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -1332,6 +1332,8 @@ MonoBehaviour:
   battleMusicFadeIn: 0
   regMusicFadeOut: 1
   battleMusicFadeOut: 1.5
+  battleMusicVolume: 0.5
+  regMusicVolume: 0.12
 --- !u!82 &1748081970
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2291,6 +2293,11 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: e473091cac31af74387dfb5f7f5fd826,
         type: 2}
+    - target: {fileID: 289914051581810905, guid: 1c365df23b1296042914aa0927fe05e7,
+        type: 3}
+      propertyPath: delayBattleStartSeconds
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 1433740760271197238, guid: 1c365df23b1296042914aa0927fe05e7,
         type: 3}
       propertyPath: m_LocalPosition.x
