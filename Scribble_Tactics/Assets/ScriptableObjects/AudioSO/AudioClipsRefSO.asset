@@ -27,3 +27,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e2152142cd2e7d04497112721e84a07b, type: 3}
   - {fileID: 8300000, guid: ab286e8756b6d6745b184e8f4316a021, type: 3}
   - {fileID: 8300000, guid: 507e444d3b2eefc47a5827cd04d71626, type: 3}
+  enemyDamaged:
+  - {fileID: 8300000, guid: 58d7a71d1cd58da4d8be3083dcd3ff16, type: 3}
+  - {fileID: 8300000, guid: 00e8393854aab7c4d9e62c6950d210a4, type: 3}
+  - {fileID: 8300000, guid: e4db4962ec1f7e44397f7d5ba7d2c6a7, type: 3}

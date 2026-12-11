@@ -69,6 +69,16 @@ public class EventManager : MonoBehaviour
         public float volume;
     }
 
+    public event EventHandler<EventArgs> OnPlayerStandardHit;
+
+    //------ Enemy Battle Events ------
+    public event EventHandler<OnEnemyDamagedArgs> OnEnemyDamaged;
+
+    public class OnEnemyDamagedArgs : EventArgs
+    {
+        public BattleEnemyAnimator enemy;
+    }
+
     //------ Functions for other scripts to cause events ------
     public void InitiateBattle(OnBattleInitiateArgs args)
     {
@@ -118,6 +128,16 @@ public class EventManager : MonoBehaviour
     public void KnightAttack_1Hit(OnKnightAttackArgs args)
     {
         OnKnightAttack_1Hit?.Invoke(this, args);
+    }
+
+    public void PlayerStandardHit()
+    {
+        OnPlayerStandardHit?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void EnemyDamaged(OnEnemyDamagedArgs args)
+    {
+        OnEnemyDamaged?.Invoke(this, args);
     }
 
 }

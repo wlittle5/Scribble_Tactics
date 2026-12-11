@@ -54,6 +54,8 @@ public class BattlePlayerAnimator : MonoBehaviour
             player = this,
             volume = volume
         });
+
+        EventManager.Instance.PlayerStandardHit();
     }
 
     private void BattleAnimationDone()

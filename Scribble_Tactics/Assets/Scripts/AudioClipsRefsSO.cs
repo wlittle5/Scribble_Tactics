@@ -11,6 +11,10 @@ public class AudioClipsRefsSO : ScriptableObject
     
     //--- Knight Sound Effects ---
     public AudioClip[] knightFootstep;
+    
+    //--- Battle Sound Effects ---
     public AudioClip[] knightAttack_1Unsheathe;
     public AudioClip[] knightAttack_1Hit;
+    
+    public AudioClip[] enemyDamaged;
 }

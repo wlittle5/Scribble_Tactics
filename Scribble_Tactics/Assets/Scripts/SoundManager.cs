@@ -25,6 +25,10 @@ public class SoundManager: MonoBehaviour
 
         EventManager.Instance.OnKnightAttack_1UnsheatheSword += EventManager_OnKnightAttack_1UnsheatheSword;
         EventManager.Instance.OnKnightAttack_1Hit += EventManager_OnKnightAttack_1Hit;
+
+        EventManager.Instance.OnPlayerStandardHit += EventManager_OnPlayerStandardHit;
+
+        EventManager.Instance.OnEnemyDamaged += EventManager_OnEnemyDamaged;
     }
 
     private void EventManager_OnEnemySelect(object sender, EventManager.OnEnemySelectArgs e)
@@ -59,6 +63,16 @@ public class SoundManager: MonoBehaviour
     {
         BattlePlayerAnimator player = e.player;
         PlaySound(audioClipRefsSO.knightAttack_1Hit, player.transform.position, volume = e.volume);
+    }
+
+    private void EventManager_OnPlayerStandardHit(object sender, EventArgs e)
+    {
+        //Commented out because some different sounds will go here in the future
+    }
+
+    private void EventManager_OnEnemyDamaged(object sender, EventManager.OnEnemyDamagedArgs e)
+    {
+        PlaySound(audioClipRefsSO.enemyDamaged, e.enemy.transform.position, volume);
     }
 
     //-----------The sound playing functions themselves----------
