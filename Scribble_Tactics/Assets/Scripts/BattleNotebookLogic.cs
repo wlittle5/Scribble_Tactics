@@ -17,15 +17,20 @@ public class BattleNotebookLogic : MonoBehaviour
     private PlayerCharactersSO playerCharacterSO;
     private EnemyCharactersSO enemyCharacterSO;
 
+    private float time = 0;
+
     private bool isBattleInitiated;
     private bool isBattleFinished;
 
-    Vector3 targetBookPosition;
-    Vector3 anchorCoordinates;
+    private Vector3 targetBookPosition;
+    private Vector3 anchorCoordinates;
+    private Vector3 anchorRotation;
+    private Vector3 currentRotation;
 
     private void Awake()
     {
         anchorCoordinates = transform.position;
+        anchorRotation = transform.rotation.eulerAngles;
     }
 
     void Start()
@@ -33,7 +38,6 @@ public class BattleNotebookLogic : MonoBehaviour
         EventManager.Instance.OnBattleInitiate += EventManager_OnBattleInitiate;
         EventManager.Instance.OnEnemyAttacked += EventManager_OnEnemyAttacked;
         EventManager.Instance.OnBattleFinish += EventManager_OnBattleFinish;
-
     }
 
     void Update()
@@ -74,12 +78,15 @@ public class BattleNotebookLogic : MonoBehaviour
 
     private void MoveBookIntoBattlePosition()
     {
+
+        Vector3 battleRotation = new Vector3(0, 0, 15);
         transform.position += (targetBookPosition - transform.position) * slideSpeed * Time.deltaTime;
-        transform.rotation = Quaternion.Euler(0, -180, 0);
+        RotateBookIntoPosition(transform.rotation.eulerAngles, battleRotation);
 
         float distanceReached = 0.1f;
-        if (Vector3.Distance(transform.position, targetBookPosition) < distanceReached) 
+        if ((Vector3.Distance(transform.position, targetBookPosition) < distanceReached) && (Vector3.Distance(currentRotation, battleRotation) < distanceReached)) 
         {
+            time = 0f;
             SpawnCombatants();
             EventManager.Instance.BattleNotebookInPosition();
             isBattleInitiated = false;
@@ -92,14 +99,16 @@ public class BattleNotebookLogic : MonoBehaviour
         DeactivateCombatants();
 
         transform.position += (anchorCoordinates - transform.position) * slideSpeed * Time.deltaTime;
+        RotateBookIntoPosition(transform.rotation.eulerAngles, anchorRotation);
 
         float distanceReached = 0.1f;
-        if (Vector3.Distance(transform.position, anchorCoordinates) < distanceReached)
+        if ((Vector3.Distance(transform.position, anchorCoordinates) < distanceReached) && (Vector3.Distance(currentRotation, anchorRotation) < distanceReached))
         {
+            time = 0f;
+            Debug.Log(time);
             isBattleFinished = false;
             EventManager.Instance.BattleNotebookBackHome();
             DestroyCombatants();
-            transform.rotation = Quaternion.Euler(0, -180, -15);
         }
     }
 
@@ -122,5 +131,18 @@ public class BattleNotebookLogic : MonoBehaviour
         Destroy(battlePlayerCharacter.gameObject);
         Destroy(battleEnemyCharacter.gameObject);
     }
-    
+
+    private void RotateBookIntoPosition(Vector3 startRotation, Vector3 endRotation)
+    {
+        float rotateSpeed = 0.5f;
+
+        currentRotation = transform.rotation.eulerAngles;
+
+        if (currentRotation != endRotation)
+        { 
+            time += Time.deltaTime;
+            transform.eulerAngles = Vector3.Slerp(startRotation, endRotation, time * rotateSpeed);
+            Debug.Log(time);
+        }
+    } 
 }
